@@ -30,4 +30,8 @@ The ledger is stored locally. File imports work without a linked account. Option
 
 Use synthetic files or sandbox data while evaluating this alpha. Test recovery before relying on a vault. This build has not been independently security audited.
 
+## Start over
+
+If the app reports an existing vault, quit and reopen it. Use the recovery code if device authentication is unavailable. The default packaged app uses the `io.github.jackrohloff.finances.alpha` container. Keep a backup and verify recovery before moving any data. For a fresh test without changing an existing vault, use the in-memory demo above.
+
 [Security design](docs/SECURITY.md) · [Core library](Sources/FinanceCore) · [SwiftUI app](Sources/FinanceTracker) · [Tests](Tests/FinanceCoreTests) · [MIT license](LICENSE)
