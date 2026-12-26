@@ -1,37 +1,62 @@
 # Finances
 
-A native macOS app for reviewing balances, transactions and orders in one encrypted ledger on your Mac.
+A Mac app that shows your bank, card, Venmo and PayPal activity in one place, so you can see where your money goes without giving it to another online service.
 
-**Developer alpha · Source only · macOS 26 and Swift 6.2**
+Status: Active, version 0.3.0. macOS 26, built from source.
 
-## Try it with sample data
+<!-- Screenshot: the Overview screen with sample data. On a Mac, run `./scripts/screenshots.sh overview`, copy screenshots/overview.png to docs/overview.png, and replace this comment with ![Overview with net worth and monthly spending](docs/overview.png) -->
 
-With Xcode 26 installed, run these commands from the repository root.
+## What it does
+
+- Shows net worth, account balances, and monthly spending by category.
+- Leaves out transfers and card payments between your own accounts, so nothing is counted as spending twice.
+- Matches Amazon, Target and Walmart orders to the card charges that paid for them, so a charge shows what you bought.
+- Takes Venmo, PayPal and Amazon files you download yourself. Bank linking and Gmail receipts are optional.
+- Encrypts everything on your Mac and opens with Touch ID, your Mac password or a recovery code.
+
+## How it works
+
+Swift 6.2 and SwiftUI, with no third-party packages.
+
+| Path | Contents |
+| --- | --- |
+| `Sources/FinanceCore` | Ledger model, encryption, importers, order matching, Plaid and Gmail clients |
+| `Sources/FinanceTracker` | The SwiftUI app |
+| `Tests/FinanceCoreTests` | Importer, order matching, ledger and vault tests with sample files |
+| `scripts` | Build, test and screenshot commands |
+
+- **One sealed file.** The whole ledger is encrypted with AES-256-GCM. Its key is wrapped by a Secure Enclave key and, separately, by the recovery code. [docs/SECURITY.md](docs/SECURITY.md) covers the design and its limits.
+- **Repeat imports are safe.** Importing the same statement again adds nothing.
+- **The core has no interface code**, so importers and matching can be tested alone.
+
+## Run locally
+
+You need macOS 26 and Xcode 26. From the repository root:
 
 ```sh
 ./scripts/test.sh
 FT_DEMO=overview swift run -c debug FinanceTracker
 ```
 
-Try `FT_DEMO=activity` or `FT_DEMO=accounts` to explore other views. Demo mode uses an in-memory sample ledger. The Swift target keeps its original name.
+The second command opens the app with made-up data and never touches a real vault. `FT_DEMO=activity` and `FT_DEMO=accounts` open the other screens.
 
-## Build a local app
+To build the app itself:
 
 ```sh
 ./scripts/build-app.sh
 open build/Finances.app
 ```
 
-The default build is ad hoc signed. This alpha uses a separate bundle identifier and data directory. It does not migrate older vaults.
+No keys are needed to start. To link banks, add your own [Plaid](https://dashboard.plaid.com) keys in Settings. To read receipts, add your own Google OAuth client. Both are stored in the encrypted ledger.
 
-## Data and privacy
+To sign with your own identity, set `SIGN_IDENTITY` and `BUNDLE_ID` before running `build-app.sh`.
 
-The ledger is stored locally. File imports work without a linked account. Optional Plaid and Gmail features make network requests to those providers with your own credentials. Gmail access uses a read-only mailbox scope. Keep credentials, exports, vaults and recovery codes out of Git.
+## Contributing
 
-Use synthetic files or sandbox data while evaluating this alpha. Test recovery before relying on a vault. This build has not been independently security audited.
+- A new statement format goes in `Sources/FinanceCore/Importers`; a new store's receipts go in `Sources/FinanceCore/Orders`. Add a made-up sample file and a test for each.
+- Run `./scripts/test.sh` before opening a pull request.
+- Never commit real statements, vaults, keys or recovery codes.
 
-## Start over
+---
 
-If the app reports an existing vault, quit and reopen it. Use the recovery code if device authentication is unavailable. The default packaged app uses the `io.github.jackrohloff.finances.alpha` container. Keep a backup and verify recovery before moving any data. For a fresh test without changing an existing vault, use the in-memory demo above.
-
-[Security design](docs/SECURITY.md) · [Core library](Sources/FinanceCore) · [SwiftUI app](Sources/FinanceTracker) · [Tests](Tests/FinanceCoreTests) · [MIT license](LICENSE)
+[MIT license](LICENSE). The app has not had an independent security audit; keep a backup and test your recovery code before relying on it. Not affiliated with Plaid, Google or the retailers and payment services named here.
