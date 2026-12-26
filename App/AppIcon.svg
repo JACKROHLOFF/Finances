@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3f8cff"/><stop offset="0.55" stop-color="#3566e8"/><stop offset="1" stop-color="#1c2f8f"/>
+    </linearGradient>
+    <linearGradient id="slice" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8ff0c4"/><stop offset="1" stop-color="#35c98f"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d3e0ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#bg)"/>
+  <!-- three quarters of the pie, with its top-right quarter pulled out -->
+  <path d="M496 292 V528 H732 A236 236 0 1 1 496 292 Z" fill="url(#ring)"/>
+  <path d="M544 244 A236 236 0 0 1 780 480 H544 Z" fill="url(#slice)"/>
+</svg>

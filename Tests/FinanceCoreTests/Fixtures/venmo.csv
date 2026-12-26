@@ -1,0 +1,10 @@
+Account Statement - (@Jack-Example) ,,,,,,,,,,,,,,,,,,,,,
+Account Activity,,,,,,,,,,,,,,,,,,,,,
+,ID,Datetime,Type,Status,Note,From,To,Amount (total),Amount (tip),Amount (tax),Amount (fee),Tax Rate,Tax Exempt,Funding Source,Destination,Beginning Balance,Ending Balance,Statement Period Venmo Fees,Terminal Location,Year to Date Venmo Fees,Disclaimer
+,,,,,,,,,,,,,,,,$50.00,,,,,
+,4001,2026-10-02T19:04:11,Payment,Complete,"Dinner, tacos 🌮",Jack Example,Sam Friend,- $24.50,,0,,0,,Venmo balance,,,,,Venmo,,
+,4002,2026-10-05T08:15:00,Payment,Complete,Rent share,Alex Roommate,Jack Example,+ $600.00,,0,,0,,,Venmo balance,,,,Venmo,,
+,4003,2026-10-09T12:00:00,Payment,Complete,Concert tickets,Jack Example,Pat Pal,- $85.00,,0,,0,,Chase Visa *1234,,,,,Venmo,,
+,4004,2026-10-10T09:00:00,Standard Transfer,Issued,,,,"- $500.00",,,,,,,Chase Checking *9876,,,,,,
+,,,,,,,,,,,,,,,,,$125.50,$0.00,,$0.00,
+In case of errors or questions about your electronic transfers:,,,,,,,,,,,,,,,,,,,,,

@@ -1,0 +1,13 @@
+.build/
+.swiftpm/
+build/
+screenshots/
+.DS_Store
+.env*
+*.xcuserstate
+*.csv
+!Tests/FinanceCoreTests/Fixtures/*.csv
+*.vault
+*.ofx
+*.qfx
+*.pdf
